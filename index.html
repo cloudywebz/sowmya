@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sowmya Dental Clinic | Trusted Dental Care in Yelahanka, Bengaluru</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        primary: '#059669',
+                        secondary: '#047857',
+                        accent: '#f97316',
+                        dental: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            900: '#064e3b',
+                        },
+                        warm: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            500: '#f97316',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'slide-up': 'slideUp 0.6s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 50%, #a7f3d0 100%);
+        }
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -10px rgba(16, 185, 129, 0.2);
+        }
+        .review-card {
+            transition: all 0.3s ease;
+        }
+        .review-card:hover {
+            transform: scale(1.02);
+        }
+        .booking-modal {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .booking-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .pattern-bg {
+            background-image: radial-gradient(#10b981 0.5px, transparent 0.5px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-700 bg-white overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-effect border-b border-emerald-100 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-3 group cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="relative">
+                        <div class="w-10 h-10 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-tooth text-white text-xl"></i>
+                        </div>
+                        <div class="absolute -top-1 -right-1 w-3 h-3 bg-orange-500 rounded-full animate-pulse border-2 border-white"></div>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900 tracking-tight font-serif">Sowmya Dental</h1>
+                        <p class="text-xs text-emerald-600 font-medium">Clinic & Implant Center</p>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#services" class="text-gray-600 hover:text-emerald-600 font-medium transition-colors">Services</a>
+                    <a href="#about" class="text-gray-600 hover:text-emerald-600 font-medium transition-colors">About</a>
+                    <a href="#reviews" class="text-gray-600 hover:text-emerald-600 font-medium transition-colors">Reviews</a>
+                    <a href="#gallery" class="text-gray-600 hover:text-emerald-600 font-medium transition-colors">Gallery</a>
+                    <a href="#contact" class="text-gray-600 hover:text-emerald-600 font-medium transition-colors">Contact</a>
+                    <button onclick="openBooking()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2.5 rounded-full font-medium transition-all transform hover:scale-105 shadow-lg hover:shadow-emerald-500/30 flex items-center gap-2">
+                        <i class="fas fa-calendar-check"></i>
+                        Book Visit
+                    </button>
+                </div>
+
+                <button class="md:hidden text-gray-600 hover:text-emerald-600" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-emerald-100 absolute w-full shadow-xl">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#services" class="block px-3 py-2 text-gray-600 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg">Services</a>
+                <a href="#about" class="block px-3 py-2 text-gray-600 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg">About</a>
+                <a href="#reviews" class="block px-3 py-2 text-gray-600 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg">Reviews</a>
+                <a href="#gallery" class="block px-3 py-2 text-gray-600 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg">Gallery</a>
+                <a href="#contact" class="block px-3 py-2 text-gray-600 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg">Contact</a>
+                <button onclick="openBooking()" class="w-full mt-4 bg-emerald-600 text-white px-6 py-3 rounded-full font-medium">Book Appointment</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-32 hero-gradient overflow-hidden pattern-bg">
+        <div class="absolute inset-0 opacity-30">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-emerald-300 rounded-full mix-blend-multiply filter blur-xl animate-float"></div>
+            <div class="absolute top-40 right-10 w-72 h-72 bg-orange-200 rounded-full mix-blend-multiply filter blur-xl animate-float" style="animation-delay: 2s"></div>
+            <div class="absolute -bottom-8 left-1/2 w-72 h-72 bg-teal-200 rounded-full mix-blend-multiply filter blur-xl animate-float" style="animation-delay: 4s"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8 animate-slide-up">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 bg-white/80 rounded-full border border-emerald-200 text-emerald-700 text-sm font-medium shadow-sm">
+                        <i class="fas fa-star text-orange-500"></i>
+                        <span>4.8 Rating (236 Reviews)</span>
+                        <span class="w-1 h-1 bg-gray-400 rounded-full"></span>
+                        <span class="text-gray-600">Yelahanka's Trusted Care</span>
+                    </div>
+                    
+                    <h1 class="text-5xl lg:text-6xl font-bold text-gray-900 leading-tight font-serif">
+                        Healthy Smiles <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-600">Start Here</span>
+                    </h1>
+                    
+                    <p class="text-xl text-gray-600 leading-relaxed max-w-lg">
+                        Quality dental care in the heart of Yelahanka Old Town. Opposite Deeksha Hospital, we provide gentle, affordable treatments for the whole family.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button onclick="openBooking()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-4 rounded-full font-semibold text-lg transition-all transform hover:scale-105 shadow-xl hover:shadow-emerald-500/30 flex items-center justify-center gap-3">
+                            <i class="fas fa-calendar-plus"></i>
+                            Schedule Visit
+                        </button>
+                        <a href="tel:9901355642" class="bg-white hover:bg-orange-50 text-gray-800 px-8 py-4 rounded-full font-semibold text-lg transition-all border-2 border-emerald-200 hover:border-orange-300 flex items-center justify-center gap-3">
+                            <i class="fas fa-phone-alt text-emerald-600"></i>
+                            99013 55642
+                        </a>
+                    </div>
+
+                    <div class="flex items-center gap-6 pt-4">
+                        <div class="flex -space-x-3">
+                            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=100&h=100&fit=crop" class="w-12 h-12 rounded-full border-3 border-white object-cover" alt="Doctor">
+                            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=100&h=100&fit=crop" class="w-12 h-12 rounded-full border-3 border-white object-cover" alt="Doctor">
+                            <div class="w-12 h-12 rounded-full border-3 border-white bg-emerald-100 flex items-center justify-center text-emerald-700 font-bold text-sm">+3</div>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900">Experienced Team</p>
+                            <p class="text-sm text-gray-600">10+ Years of Service</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative lg:h-[600px] flex items-center justify-center">
+                    <div class="relative w-full max-w-md animate-float">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-emerald-400 to-teal-300 rounded-[3rem] transform -rotate-3 opacity-40"></div>
+                        <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600&h=800&fit=crop" alt="Modern Dental Clinic" class="relative rounded-[3rem] shadow-2xl w-full object-cover h-[500px] border-4 border-white">
+                        
+                        <!-- Floating Stats Card -->
+                        <div class="absolute -bottom-6 -right-6 bg-white p-6 rounded-2xl shadow-xl border border-emerald-100 max-w-[220px]">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-users text-emerald-600 text-xl"></i>
+                                </div>
+                                <span class="font-bold text-3xl text-gray-900">636+</span>
+                            </div>
+                            <p class="text-sm text-gray-600">Satisfied Patients</p>
+                            <div class="flex text-orange-400 text-sm mt-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span class="text-gray-500 ml-1">4.8</span>
+                            </div>
+                        </div>
+
+                        <!-- Location Badge -->
+                        <div class="absolute -top-4 -left-4 bg-white p-4 rounded-2xl shadow-xl border border-emerald-100 max-w-[180px]">
+                            <div class="flex items-center gap-2 mb-1">
+                                <i class="fas fa-map-marker-alt text-orange-500"></i>
+                                <span class="font-bold text-gray-900">Old Town</span>
+                            </div>
+                            <p class="text-xs text-gray-600">Opposite Deeksha Hospital</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Info Bar -->
+    <div class="bg-emerald-900 text-white py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap justify-center gap-8 text-sm font-medium">
+            <div class="flex items-center gap-2">
+                <i class="fas fa-clock text-orange-400"></i>
+                <span>Open Today: 9:00 AM - 8:30 PM</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <i class="fas fa-location-arrow text-orange-400"></i>
+                <span>BB Road, Yelahanka</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <i class="fas fa-phone text-orange-400"></i>
+                <span>99013 55642</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white scroll-reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-emerald-600 font-semibold tracking-wider uppercase text-sm">Our Services</span>
+                <h2 class="text-4xl font-bold text-gray-900 mt-2 mb-4 font-serif">Complete Dental Care</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">From preventive care to advanced procedures, we offer comprehensive dental services using modern equipment in a comfortable setting.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Cards -->
+                <div class="service-card bg-emerald-50 rounded-3xl p-8 border border-emerald-100 group cursor-pointer" onclick="openBooking('General Dentistry')">
+                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-sm">
+                        <i class="fas fa-stethoscope text-3xl text-emerald-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">General Dentistry</h3>
+                    <p class="text-gray-600 mb-4">Routine checkups, fillings, extractions, and preventive care to maintain your oral health.</p>
+                    <span class="text-emerald-600 font-medium flex items-center gap-2 group-hover:gap-3 transition-all">
+                        Book now <i class="fas fa-arrow-right"></i>
+                    </span>
+                </div>
+
+                <div class="service-card bg-emerald-50 rounded-3xl p-8 border border-emerald-100 group cursor-pointer" onclick="openBooking('Teeth Cleaning')">
+                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-sm">
+                        <i class="fas fa-sparkles text-3xl text-emerald-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Teeth Cleaning</h3>
+                    <p class="text-gray-600 mb-4">Professional scaling and polishing to remove stains and prevent gum disease.</p>
+                    <span class="text-emerald-600 font-medium flex items-center gap-2 group-hover:gap-3 transition-all">
+                        Book now <i class="fas fa-arrow-right"></i>
+                    </span>
+                </div>
+
+                <div class="service-card bg-emerald-50 rounded-3xl p-8 border border-emerald-100 group cursor-pointer" onclick="openBooking('Root Canal')">
+                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-sm">
+                        <i class="fas fa-procedures text-3xl text-emerald-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Root Canal</h3>
+                    <p class="text-gray-600 mb-4">Pain-free root canal treatments to save infected teeth and eliminate discomfort.</p>
+                    <span class="text-emerald-600 font-medium flex items-center gap-2 group-hover:gap-3 transition-all">
+                        Book now <i class="fas fa-arrow-right"></i>
+                    </span>
+                </div>
+
+                <div class="service-card bg-emerald-50 rounded-3xl p-8 border border-emerald-100 group cursor-pointer" onclick="openBooking('Dental Crowns')">
+                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-sm">
+                        <i class="fas fa-crown text-3xl text-emerald-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Crowns & Bridges</h3>
+                    <p class="text-gray-600 mb-4">Restore damaged teeth with ceramic crowns and bridges for a natural look.</p>
+                    <span class="text-emerald-600 font-medium flex items-center gap-2 group-hover:gap-3 transition-all">
+                        Book now <i class="fas fa-arrow-right"></i>
+                    </span>
+                </div>
+
+                <div class="service-card bg-emerald-50 rounded-3xl p-8 border border-emerald-100 group cursor-pointer" onclick="openBooking('Dental Implants')">
+                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-sm">
+                        <i class="fas fa-teeth text-3xl text-emerald-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Dental Implants</h3>
+                    <p class="text-gray-600 mb-4">Permanent tooth replacement solutions that look and function naturally.</p>
+                    <span class="text-emerald-600 font-medium flex items-center gap-2 group-hover:gap-3 transition-all">
+                        Book now <i class="fas fa-arrow-right"></i>
+                    </span>
+                </div>
+
+                <div class="service-card bg-emerald-50 rounded-3xl p-8 border border-emerald-100 group cursor-pointer" onclick="openBooking('Orthodontics')">
+                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-sm">
+                        <i class="fas fa-teeth-open text-3xl text-emerald-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Orthodontics</h3>
+                    <p class="text-gray-600 mb-4">Braces and aligners to correct teeth alignment and improve your bite.</p>
+                    <span class="text-emerald-600 font-medium flex items-center gap-2 group-hover:gap-3 transition-all">
+                        Book now <i class="fas fa-arrow-right"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About/Why Choose Us -->
+    <section id="about" class="py-20 bg-warm-50 scroll-reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="relative">
+                    <div class="grid grid-cols-2 gap-4">
+                        <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=400&h=500&fit=crop" class="rounded-2xl shadow-lg w-full h-64 object-cover transform translate-y-8 border-4 border-white">
+                        <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?w=400&h=500&fit=crop" class="rounded-2xl shadow-lg w-full h-64 object-cover border-4 border-white">
+                        <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=400&h=500&fit=crop" class="rounded-2xl shadow-lg w-full h-64 object-cover border-4 border-white">
+                        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=400&h=500&fit=crop" class="rounded-2xl shadow-lg w-full h-64 object-cover transform -translate-y-8 border-4 border-white">
+                    </div>
+                    <div class="absolute -bottom-6 left-1/2 transform -translate-x-1/2 bg-emerald-600 text-white px-8 py-4 rounded-2xl shadow-xl">
+                        <p class="font-bold text-lg">10+ Years</p>
+                        <p class="text-sm opacity-90">Serving Yelahanka</p>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="text-emerald-600 font-semibold tracking-wider uppercase text-sm">About Our Clinic</span>
+                    <h2 class="text-4xl font-bold text-gray-900 mt-2 mb-6 font-serif">Caring for the Community Since 2014</h2>
+                    <p class="text-gray-600 mb-6 text-lg">Located conveniently on BB Road near the Post Office, Sowmya Dental Clinic has been providing quality dental care to Yelahanka Old Town residents for over a decade.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-heart text-emerald-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-900 text-lg">Patient-First Approach</h3>
+                                <p class="text-gray-600 mt-1">We listen to your concerns and explain treatments clearly before proceeding.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-rupee-sign text-emerald-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-900 text-lg">Affordable Care</h3>
+                                <p class="text-gray-600 mt-1">Quality treatment at reasonable prices with transparent pricing.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-clock text-emerald-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-900 text-lg">Convenient Hours</h3>
+                                <p class="text-gray-600 mt-1">Open until 8:30 PM to accommodate working professionals.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-hospital text-emerald-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-900 text-lg">Prime Location</h3>
+                                <p class="text-gray-600 mt-1">Opposite Deeksha Hospital, easily accessible from BB Road.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-20 bg-white scroll-reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-emerald-600 font-semibold tracking-wider uppercase text-sm">Patient Stories</span>
+                <h2 class="text-4xl font-bold text-gray-900 mt-2 mb-4 font-serif">What Patients Say</h2>
+                <div class="flex items-center justify-center gap-2 mb-4">
+                    <div class="flex text-orange-500 text-2xl">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <span class="text-gray-600 font-medium text-lg">4.8 out of 236 reviews</span>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="review-card bg-gradient-to-br from-emerald-50 to-white p-8 rounded-3xl border border-emerald-100">
+                    <div class="flex text-orange-500 mb-4 text-lg">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic text-lg">"Very professional clinic. The doctor explained everything clearly before starting treatment. Very satisfied with my root canal procedure."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-emerald-200 rounded-full flex items-center justify-center text-emerald-800 font-bold text-lg">RK</div>
+                        <div>
+                            <p class="font-semibold text-gray-900">Ramesh Kumar</p>
+                            <p class="text-sm text-gray-500">Root Canal Treatment</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card bg-gradient-to-br from-emerald-50 to-white p-8 rounded-3xl border border-emerald-100">
+                    <div class="flex text-orange-500 mb-4 text-lg">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic text-lg">"Best dental clinic in Yelahanka! Clean facility, friendly staff, and reasonable prices. Got my braces done here and the results are amazing."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-orange-200 rounded-full flex items-center justify-center text-orange-800 font-bold text-lg">PS</div>
+                        <div>
+                            <p class="font-semibold text-gray-900">Priya Sharma</p>
+                            <p class="text-sm text-gray-500">Orthodontic Treatment</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card bg-gradient-to-br from-emerald-50 to-white p-8 rounded-3xl border border-emerald-100">
+                    <div class="flex text-orange-500 mb-4 text-lg">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic text-lg">"Took my parents for denture consultation. The doctor was patient and understanding. Good location opposite Deeksha Hospital, easy to find."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-teal-200 rounded-full flex items-center justify-center text-teal-800 font-bold text-lg">AR</div>
+                        <div>
+                            <p class="font-semibold text-gray-900">Anand Rao</p>
+                            <p class="text-sm text-gray-500">Denture Consultation</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center">
+                <button onclick="openBooking()" class="inline-flex items-center gap-2 bg-emerald-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-emerald-700 transition-all shadow-lg hover:shadow-emerald-500/30">
+                    <i class="fas fa-calendar-check"></i>
+                    Book Your Visit
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 bg-emerald-900 scroll-reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-emerald-300 font-semibold tracking-wider uppercase text-sm">Clinic Tour</span>
+                <h2 class="text-4xl font-bold text-white mt-2 mb-4 font-serif">Our Facility</h2>
+                <p class="text-emerald-100">Clean, modern, and equipped with the latest dental technology</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="relative group overflow-hidden rounded-2xl aspect-square">
+                    <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?w=400&h=400&fit=crop" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Reception">
+                    <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                        <span class="text-white font-medium">Reception Area</span>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-2xl aspect-square md:col-span-2 md:row-span-2">
+                    <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=800&h=800&fit=crop" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Treatment Room">
+                    <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                        <span class="text-white font-medium">Treatment Room</span>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-2xl aspect-square">
+                    <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=400&h=400&fit=crop" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Equipment">
+                    <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                        <span class="text-white font-medium">Modern Equipment</span>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-2xl aspect-square">
+                    <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=400&h=400&fit=crop" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Sterilization">
+                    <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                        <span class="text-white font-medium">Sterilization Area</span>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-2xl aspect-square">
+                    <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=400&h=400&fit=crop" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Consultation">
+                    <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                        <span class="text-white font-medium">Consultation Room</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 text-center">
+                <p class="text-emerald-200 text-sm">35+ photos available on Google Maps</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Location -->
+    <section id="contact" class="py-20 bg-warm-50 scroll-reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div>
+                    <span class="text-emerald-600 font-semibold tracking-wider uppercase text-sm">Find Us</span>
+                    <h2 class="text-4xl font-bold text-gray-900 mt-2 mb-6 font-serif">Visit Our Clinic</h2>
+                    <p class="text-gray-600 mb-8">Conveniently located on BB Road in Yelahanka Old Town, opposite Deeksha Hospital. Easy to spot and accessible by public transport.</p>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4 bg-white p-4 rounded-2xl shadow-sm border border-orange-100">
+                            <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-orange-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-900">Full Address</h3>
+                                <p class="text-gray-600 mt-1">BB Rd, near Post Office, opposite to Deeksha Hospital, old town, Yelahanka, Bengaluru, Karnataka 560064</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 bg-white p-4 rounded-2xl shadow-sm border border-emerald-100">
+                            <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-clock text-emerald-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-900">Working Hours</h3>
+                                <p class="text-gray-600 mt-1">Monday - Sunday: 9:00 AM - 8:30 PM</p>
+                                <p class="text-sm text-emerald-600 mt-1">Open now • Closes 8:30 PM</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 bg-white p-4 rounded-2xl shadow-sm border border-blue-100">
+                            <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-phone-alt text-blue-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-900">Contact Number</h3>
+                                <a href="tel:9901355642" class="text-emerald-600 font-semibold text-lg hover:underline">99013 55642</a>
+                                <p class="text-sm text-gray-500 mt-1">Call for appointments</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 bg-white p-4 rounded-2xl shadow-sm border border-purple-100">
+                            <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-landmark text-purple-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-900">Nearby Landmark</h3>
+                                <p class="text-gray-600 mt-1">Opposite Deeksha Hospital, near Post Office</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex gap-4">
+                        <a href="https://maps.google.com/?q=Sowmya+Dental+Clinic+Yelahanka" target="_blank" class="flex-1 bg-gray-900 text-white py-4 rounded-xl font-medium text-center hover:bg-gray-800 transition-colors flex items-center justify-center gap-2">
+                            <i class="fas fa-directions"></i> Get Directions
+                        </a>
+                        <button onclick="openBooking()" class="flex-1 bg-emerald-600 text-white py-4 rounded-xl font-medium hover:bg-emerald-700 transition-colors flex items-center justify-center gap-2">
+                            <i class="fas fa-calendar-check"></i> Book Now
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl overflow-hidden h-[600px] relative shadow-2xl border-4 border-white">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.1234567890123!2d77.5973!3d13.1004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTPCsDA2JzAxLjQiTiA3N8KwMzUnNTAuMyJF!5e0!3m2!1sen!2sin!4v1234567890"
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy"
+                        class="absolute inset-0 grayscale hover:grayscale-0 transition-all duration-500">
+                    </iframe>
+                    <div class="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur p-4 rounded-xl shadow-lg border border-emerald-100">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-emerald-600 rounded-full flex items-center justify-center text-white">
+                                <i class="fas fa-tooth"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-900">Sowmya Dental Clinic</p>
+                                <p class="text-sm text-gray-600">BB Road, Yelahanka</p>
+                            </div>
+                            <a href="tel:9901355642" class="ml-auto w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600 hover:bg-emerald-600 hover:text-white transition-colors">
+                                <i class="fas fa-phone"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-emerald-600 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-tooth text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold font-serif">Sowmya Dental</h3>
+                            <p class="text-sm text-gray-400">Clinic & Implant Center</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-4 max-w-sm">Your trusted neighborhood dental clinic in Yelahanka. Providing quality, affordable dental care with a personal touch since 2014.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-emerald-600 transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-emerald-600 transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-emerald-600 transition-colors">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4 text-emerald-400">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
+                        <li><a href="#about" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#reviews" class="hover:text-white transition-colors">Reviews</a></li>
+                        <li><a href="#gallery" class="hover:text-white transition-colors">Gallery</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4 text-emerald-400">Contact</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-map-marker-alt mt-1 text-emerald-500"></i>
+                            <span>BB Road, opposite Deeksha Hospital, Yelahanka</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-phone text-emerald-500"></i>
+                            <span>99013 55642</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-clock text-emerald-500"></i>
+                            <span>9:00 AM - 8:30 PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-500 text-sm">&copy; 2024 Sowmya Dental Clinic. All rights reserved.</p>
+                <div class="flex items-center gap-2 text-gray-500 text-sm">
+                    <i class="fas fa-star text-orange-500"></i>
+                    <span>4.8 Rating (236 Reviews)</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="booking-modal fixed inset-0 z-[60] items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl transform transition-all scale-95" id="modalContent">
+            <div class="p-6 border-b border-gray-100 flex justify-between items-center sticky top-0 bg-white z-10 rounded-t-3xl">
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-900 font-serif">Book Appointment</h3>
+                    <p class="text-gray-500 text-sm">We'll confirm your visit shortly</p>
+                </div>
+                <button onclick="closeBooking()" class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-gray-200 transition-colors">
+                    <i class="fas fa-times text-gray-600"></i>
+                </button>
+            </div>
+            
+            <form id="bookingForm" class="p-6 space-y-4" onsubmit="handleBooking(event)">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Full Name *</label>
+                    <input type="text" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="Your name">
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Phone *</label>
+                        <input type="tel" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="99013 55642">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Age</label>
+                        <input type="number" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all" placeholder="25">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Service Required *</label>
+                    <select id="serviceSelect" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all bg-white">
+                        <option value="">Select a service...</option>
+                        <option value="General Checkup">General Checkup</option>
+                        <option value="Teeth Cleaning">Teeth Cleaning</option>
+                        <option value="Tooth Extraction">Tooth Extraction</option>
+                        <option value="Root Canal">Root Canal Treatment</option>
+                        <option value="Dental Filling">Dental Filling</option>
+                        <option value="Crowns & Bridges">Crowns & Bridges</option>
+                        <option value="Dental Implants">Dental Implants</option>
+                        <option value="Orthodontics">Braces / Orthodontics</option>
+                        <option value="Dentures">Dentures</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Preferred Date *</label>
+                        <input type="date" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Preferred Time</label>
+                        <select class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all bg-white">
+                            <option>Morning (9AM - 12PM)</option>
+                            <option>Afternoon (12PM - 4PM)</option>
+                            <option>Evening (4PM - 8PM)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Symptoms / Notes</label>
+                    <textarea rows="3" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all resize-none" placeholder="Describe your dental concern (optional)"></textarea>
+                </div>
+
+                <div class="bg-orange-50 p-4 rounded-xl border border-orange-100">
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-info-circle text-orange-500 mt-1"></i>
+                        <p class="text-sm text-gray-700">Walk-ins welcome! But booking ensures minimal waiting time. Emergency cases accepted.</p>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-4 rounded-xl transition-all transform hover:scale-[1.02] shadow-lg hover:shadow-emerald-500/30 flex items-center justify-center gap-2">
+                    <i class="fas fa-calendar-check"></i>
+                    Confirm Booking
+                </button>
+
+                <p class="text-center text-sm text-gray-500">
+                    Or call us at <a href="tel:9901355642" class="text-emerald-600 font-semibold hover:underline">99013 55642</a>
+                </p>
+            </form>
+
+            <!-- Success Message (Hidden by default) -->
+            <div id="successMessage" class="hidden p-8 text-center">
+                <div class="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-check text-3xl text-emerald-600"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-2 font-serif">Booking Received!</h3>
+                <p class="text-gray-600 mb-6">We'll call you shortly to confirm your appointment time.</p>
+                <div class="bg-gray-50 p-4 rounded-xl mb-6 text-left">
+                    <p class="text-sm text-gray-600 mb-1">Clinic Hours:</p>
+                    <p class="font-semibold text-gray-900">9:00 AM - 8:30 PM</p>
+                    <p class="text-sm text-gray-600 mt-2">Location:</p>
+                    <p class="font-semibold text-gray-900">BB Road, opposite Deeksha Hospital</p>
+                </div>
+                <button onclick="closeBooking()" class="bg-gray-900 text-white px-8 py-3 rounded-xl font-medium hover:bg-gray-800 transition-colors w-full">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Action Button -->
+    <button onclick="openBooking()" class="fixed bottom-6 right-6 bg-emerald-600 hover:bg-emerald-700 text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center z-40 transition-transform hover:scale-110 animate-pulse-slow group">
+        <i class="fas fa-calendar-plus text-xl"></i>
+        <span class="absolute right-full mr-3 bg-gray-900 text-white text-sm px-3 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+            Book Appointment
+        </span>
+    </button>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Booking Modal Functions
+        function openBooking(service = '') {
+            const modal = document.getElementById('bookingModal');
+            const modalContent = document.getElementById('modalContent');
+            const serviceSelect = document.getElementById('serviceSelect');
+            
+            if (service) {
+                serviceSelect.value = service;
+            }
+            
+            modal.classList.add('active');
+            setTimeout(() => {
+                modalContent.classList.remove('scale-95');
+                modalContent.classList.add('scale-100');
+            }, 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBooking() {
+            const modal = document.getElementById('bookingModal');
+            const modalContent = document.getElementById('modalContent');
+            const form = document.getElementById('bookingForm');
+            const successMsg = document.getElementById('successMessage');
+            
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+            
+            setTimeout(() => {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+                setTimeout(() => {
+                    form.classList.remove('hidden');
+                    successMsg.classList.add('hidden');
+                    form.reset();
+                }, 300);
+            }, 200);
+        }
+
+        function handleBooking(e) {
+            e.preventDefault();
+            const form = document.getElementById('bookingForm');
+            const successMsg = document.getElementById('successMessage');
+            
+            form.style.opacity = '0.5';
+            form.style.pointerEvents = 'none';
+            
+            setTimeout(() => {
+                form.classList.add('hidden');
+                successMsg.classList.remove('hidden');
+                form.style.opacity = '1';
+                form.style.pointerEvents = 'auto';
+            }, 1000);
+        }
+
+        // Close modal on outside click
+        document.getElementById('bookingModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeBooking();
+            }
+        });
+
+        // Scroll Reveal Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach((el) => observer.observe(el));
+
+        // Navbar scroll effect
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Set minimum date to today
+        document.querySelector('input[type="date"]').min = new Date().toISOString().split('T')[0];
+    </script>
+</body>
+</html>
